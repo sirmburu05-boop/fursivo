@@ -1,5 +1,5 @@
 # FURSIVO Decision Log
-Version: 1.1
+Version: 1.2
 Last updated: 2026-12-29
 
 ## D-001 — Membership model
@@ -24,12 +24,12 @@ Last updated: 2026-12-29
 - Apply those ratios to the actual eligible paid membership amount in the user's local currency, with exact integer-minor-unit arithmetic and a deterministic remainder policy.
 - Status: Percentage basis confirmed by product owner; commissionable base, payout conditions, legal review and ledger remainder policy remain to be finalized.
 
-## D-005 — Multilingual experience
-- Decision: FURSIVO must support multiple languages for a global audience.
+## D-005 — Multilingual experience and initial languages
+- Decision: Initial language targets are English, Swahili and French.
 - Localization must convey the same intent naturally in each language and market, not perform literal word-for-word translation.
-- Include local terminology, tone, date/number/currency formatting, culturally appropriate examples, accessibility and right-to-left layout where required.
+- Include local terminology, tone, date/number/currency formatting, culturally appropriate examples, accessibility and right-to-left layout where required for future languages.
 - Critical legal, payment, safety and account language requires professional human linguistic review before release.
-- Status: Product direction confirmed; initial launch languages and translation workflow remain open.
+- Status: Initial language selection confirmed; source-language workflow, rollout order and production translation/review remain open.
 
 ## D-006 — Visual identity direction
 - Decision: Hybrid of premium international brand and professional marketplace.
@@ -53,5 +53,5 @@ Last updated: 2026-12-29
 - Exact member entitlements, guaranteed task quantities and task rates must be validated against contracted, funded work before they are advertised.
 - Referral commissionable base, payment conditions, fraud controls, refund/chargeback treatment and payout rules require legal and unit-economics review.
 - Country launch sequence, local legal requirements, tax treatment, KYC/AML and supported payout providers remain open.
-- Initial launch languages, language fallback and professional review workflow remain open.
+- Source language, language rollout order and professional review workflow remain open.
 - Final logo vector and brand variants require review against the original supplied emblem.
