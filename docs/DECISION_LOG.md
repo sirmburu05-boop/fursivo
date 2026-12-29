@@ -1,10 +1,10 @@
 # FURSIVO Decision Log
-Version: 1.0
+Version: 1.1
 Last updated: 2026-12-29
 
 ## D-001 — Membership model
 - Decision: One-time membership payment; not recurring.
-- Kenya reference price: KSh 350.
+- Kenya reference price: KES 350.
 - Status: Confirmed by product owner.
 
 ## D-002 — Launch ambition
@@ -13,33 +13,45 @@ Last updated: 2026-12-29
 - Status: Confirmed direction; market activation remains subject to validation.
 
 ## D-003 — Localized membership pricing
-- Decision: Convert the Kenya reference price to the local currency equivalent and round upward by magnitude.
-- Four or more integer digits: upward to next 100.
-- Two or three integer digits: upward to next 10.
-- One integer digit: upward to next 5.
-- This policy applies to membership checkout pricing only, not earnings, referral commissions or ledger balances.
-- Status: Confirmed by product owner; detailed implementation rules in PRICING_CURRENCY_POLICY.md.
+- Decision: Convert the KES 350 reference price to local currency using a recorded FX quote, then round to the nearest whole local currency unit.
+- Display and charge no decimal places or cents; do not round to tens or hundreds.
+- Example: 4,732.49 -> 4,732; 4,732.50 -> 4,733.
+- This is a checkout-price rule only. It does not round ledger balances, task rewards, refunds, fees or provider settlement.
+- Status: Confirmed by product owner; implementation details in PRICING_CURRENCY_POLICY.md.
 
-## D-004 — Visual identity direction
+## D-004 — Global referral commission ratios
+- Decision: Derive global commission percentages from the Kenya reference amounts: Level 1 = 200/350 = 4/7 (57.142857...%); Level 2 = 100/350 = 2/7 (28.571428...%).
+- Apply those ratios to the actual eligible paid membership amount in the user's local currency, with exact integer-minor-unit arithmetic and a deterministic remainder policy.
+- Status: Percentage basis confirmed by product owner; commissionable base, payout conditions, legal review and ledger remainder policy remain to be finalized.
+
+## D-005 — Multilingual experience
+- Decision: FURSIVO must support multiple languages for a global audience.
+- Localization must convey the same intent naturally in each language and market, not perform literal word-for-word translation.
+- Include local terminology, tone, date/number/currency formatting, culturally appropriate examples, accessibility and right-to-left layout where required.
+- Critical legal, payment, safety and account language requires professional human linguistic review before release.
+- Status: Product direction confirmed; initial launch languages and translation workflow remain open.
+
+## D-006 — Visual identity direction
 - Decision: Hybrid of premium international brand and professional marketplace.
 - Brand qualities: confident, calm, accessible, globally relevant, trustworthy.
 - Visual direction: forest green, restrained gold, warm ivory, precise layouts, generous spacing and clear interface hierarchy.
-- Status: Confirmed by product owner; token values remain proposed until design review.
+- Status: Direction confirmed by product owner; token values remain proposed until design review.
 
-## D-005 — Free-first onboarding
+## D-007 — Free-first onboarding
 - Decision: Visitors can create an account and reach the dashboard before being asked to purchase membership.
 - Status: Confirmed product direction.
 
-## D-006 — Partnership claims
+## D-008 — Partnership claims
 - Decision: Do not display third-party logos or imply a partnership, authorization or job supply without written evidence and permission.
 - Status: Quality and trust requirement.
 
-## D-007 — Landing page prototype
+## D-009 — Landing page prototype
 - Decision: Build and review the high-fidelity design in MagicPath before committing production frontend implementation to the GitHub repository.
 - Status: In progress. The current landing page is a visual prototype, not a deployed or production-connected site.
 
 ## Pending decisions
 - Exact member entitlements, guaranteed task quantities and task rates must be validated against contracted, funded work before they are advertised.
-- Referral commission conditions, legal classification, fraud controls and payout rules require legal and unit-economics review.
+- Referral commissionable base, payment conditions, fraud controls, refund/chargeback treatment and payout rules require legal and unit-economics review.
 - Country launch sequence, local legal requirements, tax treatment, KYC/AML and supported payout providers remain open.
+- Initial launch languages, language fallback and professional review workflow remain open.
 - Final logo vector and brand variants require review against the original supplied emblem.
