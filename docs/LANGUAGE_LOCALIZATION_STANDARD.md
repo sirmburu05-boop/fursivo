@@ -1,6 +1,16 @@
 # FURSIVO Language & Localization Standard
-Version: 1.0
-Status: Global product requirement; launch languages to be selected.
+Version: 1.1
+Status: Initial launch languages confirmed; production readiness is gated by linguistic and UI review.
+
+## Initial language scope
+The product owner has confirmed these three initial languages:
+1. English
+2. Swahili
+3. French
+
+These are the initial supported-language targets for product design and localization planning. This decision does not mean translations are already complete or production-approved. Each language must pass the quality gates below before being presented as fully supported. Additional languages can be added without redesigning the platform.
+
+The source-language workflow and rollout order between the three languages remain to be finalized.
 
 ## Product principle
 FURSIVO is localized, not merely translated. Every language version must communicate the same product meaning, trust level, user rights, requirements and calls to action in natural language that makes sense to its intended audience.
@@ -44,7 +54,7 @@ FURSIVO is localized, not merely translated. Every language version must communi
 - Track translation coverage and prevent incomplete languages from being advertised as fully supported.
 
 ## Open decisions
-- Initial languages and rollout order.
 - Source language and terminology glossary.
+- Rollout order for English, Swahili and French.
 - Translation management workflow and reviewer responsibilities.
 - Market-specific legal and support review.
