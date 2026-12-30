@@ -49,6 +49,13 @@ Last updated: 2026-12-29
 - Decision: Build and review the high-fidelity design in MagicPath before committing production frontend implementation to the GitHub repository.
 - Status: In progress. The current landing page is a visual prototype, not a deployed or production-connected site.
 
+## D-010 — Initial welcome and registration flow
+- Decision: Registration starts with a Welcome to FURSIVO screen, policy links, a language selector and one explicit Agree & continue action.
+- Agree & continue means acceptance of Terms of Service and acknowledgement of the Privacy Policy; no separate checkbox is used in this step.
+- After consent, users complete username, email, country, phone/calling code, password and password confirmation, then use a Create account CTA.
+- Continue with Google is omitted from this first registration flow.
+- Status: UX direction confirmed; MagicPath prototype built. Legal documents and authentication backend are not connected.
+
 ## Pending decisions
 - Exact member entitlements, guaranteed task quantities and task rates must be validated against contracted, funded work before they are advertised.
 - Referral commissionable base, payment conditions, fraud controls, refund/chargeback treatment and payout rules require legal and unit-economics review.
