@@ -1,30 +1,21 @@
 "use client";
 
-import { useEffect, useState, useTransition, type FormEvent } from "react";
+import { useState, useTransition, type FormEvent } from "react";
 import { AuthLayout } from "./AuthLayout";
-import { getMessages, isLocale, type Locale } from "@/lib/i18n/messages";
+import { getMessages, type Locale } from "@/lib/i18n/messages";
 import { loginWithEmail } from "@/app/login/actions";
 
-export function LoginForm() {
-  const [locale, setLocale] = useState<Locale>("en");
+export function LoginForm({ initialLocale }: { initialLocale: Locale }) {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [busy, startTransition] = useTransition();
-  const t = getMessages(locale);
-
-  useEffect(() => {
-    const saved = window.localStorage.getItem("fursivo.locale");
-    const params = new URLSearchParams(window.location.search);
-    const query = params.get("lang");
-    const candidate = isLocale(query) ? query : isLocale(saved) ? saved : "en";
-    setLocale(candidate);
-  }, []);
+  const t = getMessages(initialLocale);
 
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setError("");
     const data = new FormData(event.currentTarget);
-    data.set("locale", locale);
+    data.set("locale", initialLocale);
     startTransition(async () => {
       const result = await loginWithEmail(data);
       if (!result.ok) setError(result.message || t.loginError);
@@ -32,7 +23,7 @@ export function LoginForm() {
   }
 
   return (
-    <AuthLayout locale={locale} step={1}>
+    <AuthLayout locale={initialLocale} step={1}>
       <div className="auth-intro">
         <p className="eyebrow">FURSIVO</p>
         <h1>{t.loginTitle}</h1>
@@ -53,7 +44,7 @@ export function LoginForm() {
         <button type="submit" className="primary-button" disabled={busy}>{busy ? t.loggingIn : t.loginButton}<span aria-hidden="true">→</span></button>
         {error && <div className="form-status error" role="alert">{error}</div>}
       </form>
-      <p className="text-foot">{t.already} <a href={"/welcome?lang=" + locale}>{t.create}</a></p>
+      <p className="text-foot">{t.already} <a href={"/welcome?lang=" + initialLocale}>{t.create}</a></p>
     </AuthLayout>
   );
 }
