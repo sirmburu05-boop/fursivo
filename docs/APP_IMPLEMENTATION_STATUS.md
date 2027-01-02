@@ -69,3 +69,12 @@ Updated: 2027-01-02
 - A new documentation commit on `app/nextjs-foundation` is being used to trigger Git-connected deployment; no dashboard Redeploy action is required.
 - After the deployment is Ready, test its own `/api/health` endpoint. Expected first check: `backendConfigured=true`, `environment=preview`. This confirms variable availability only; real Supabase Auth connectivity and email confirmation still require separate tests.
 - Keep staging signups disabled until the actual backend/auth checks and legal review are complete.
+
+## Supabase connectivity verified from Vercel Preview — 2027-01-02
+- Owner tested `/api/health/supabase` on a fresh Preview deployment.
+- Supabase Auth responded HTTP 200 and database RPC responded HTTP 200.
+- Endpoint result: `status=ok`, `supabaseAuth=reachable`, `database=reachable`.
+- Both authentication service and PostgreSQL Data API are reachable from the Vercel Preview server process using the configured publishable key.
+- GitHub CI run #48 passed typecheck, lint and production build after adding the live check.
+- Supabase database registration gate remains `registration_enabled=false`; Vercel Preview flag remains false.
+- Next: configure Supabase Auth Redirect URLs and Confirm signup template, then execute a restricted staging signup test. Built-in SMTP only sends to pre-authorized team addresses; custom SMTP is needed for broader delivery.
