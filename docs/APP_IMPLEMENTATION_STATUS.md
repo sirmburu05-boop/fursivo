@@ -29,10 +29,10 @@ Updated: 2027-01-02
 - CI workflow for typecheck, lint and production build.
 
 ## Not yet verified
-- npm install, TypeScript, ESLint and next build have not yet been executed in an external build runner.
-- No Vercel preview URL exists yet.
-- No FURSIVO Supabase project exists yet.
-- Database migration has not been applied or checked by Supabase advisors.
+- GitHub Actions run #26 passed: dependency install, TypeScript typecheck, ESLint and production Next.js build.
+- No Vercel preview URL exists yet; user account 2FA verification is blocking the Vercel import/deployment step.
+- Dedicated Supabase project `fursivo` exists in Auravia Labs Org (`cwgfozralxgzhsbfedrp`), region `ap-south-1` (Mumbai).
+- Both identity/consent and registration-gate migrations have been applied. Supabase security/performance/health checks completed; no security findings. One informational unused-index notice remains.
 - Email verification template and redirect allow-list have not been configured.
 - No real test account has been created.
 - Phone/SMS verification provider is not selected.
