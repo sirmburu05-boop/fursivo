@@ -18,8 +18,17 @@ Import only the FURSIVO repository. Do not change, reconnect, redeploy or alter 
 
 If the repository is not shown, use Vercel's Git provider settings to grant repository access to FURSIVO only. Do not give broader permissions than necessary.
 
+## Supabase project created
+- Organization: Auravia Labs Org
+- Project: `fursivo`
+- Project ref: `cwgfozralxgzhsbfedrp`
+- Region: Mumbai (`ap-south-1`)
+- API URL: `https://cwgfozralxgzhsbfedrp.supabase.co`
+- Publishable key: obtain from the Supabase project's API Keys screen (use the `sb_publishable_...` key, not the legacy `anon` key).
+- Database migrations `fursivo_identity_and_consent` and `fursivo_registration_gate` are applied. The registration gate is intentionally disabled.
+
 ## Environment variables
-Once the separate FURSIVO Supabase project exists, add these to the Vercel **Preview** environment only:
+Add these to the Vercel **Preview** environment only:
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 - `NEXT_PUBLIC_SITE_URL` (the stable preview URL chosen for the branch)
