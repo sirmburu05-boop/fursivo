@@ -12,9 +12,13 @@ export async function GET() {
     {
       status: "ok",
       application: "fursivo",
-      version: process.env.npm_package_version ?? "0.1.0",
+      version: "0.1.1",
       backendConfigured,
       environment: process.env.VERCEL_ENV ?? process.env.NODE_ENV ?? "unknown",
+      deploymentUrl: process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : null,
+      commit: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null,
       timestamp: new Date().toISOString(),
     },
     { headers: { "Cache-Control": "no-store" } }
