@@ -39,7 +39,12 @@ export async function registerWithEmail(formData: FormData): Promise<RegisterRes
     return { ok: false, message: t.signupDisabled };
   }
 
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  // Vercel injects VERCEL_URL for each deployment. In Preview, use the
+  // current deployment host so confirmation links return to the same preview.
+  const previewUrl = process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : null;
+  const siteUrl = process.env.VERCEL_ENV === "production"
+    ? process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+    : previewUrl || process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
   let supabase;
   try {
     supabase = await createClient();
