@@ -61,3 +61,11 @@ Updated: 2027-01-02
 - The owner also tested `?lang=sw`, but the welcome UI still appeared in English. Compare the deployed source commit with current application branch HEAD `5c8a55aa3768c03bb3552a59c8a0da61e5c81128`; latest branch code has request-based locale detection and query-language support.
 - Next Vercel dashboard action: set Project Settings → Git → Production Branch to `main` so subsequent commits from `app/nextjs-foundation` become Preview deployments. Do not merge this draft PR or change EduMatix. After changing that setting, trigger a fresh deployment from `app/nextjs-foundation`, confirm Environment=Preview and use its branch-specific URL for QA.
 - Once the Preview deployment exists, add the dedicated FURSIVO Supabase URL and publishable key under Preview environment variables only. Keep `FURSIVO_STAGING_SIGNUPS_ENABLED=false` until legal review and a non-production backend test are complete.
+
+## Supabase variables entered in Vercel — 2027-01-02
+- Product owner confirms `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and `FURSIVO_STAGING_SIGNUPS_ENABLED=false` have been added to the FURSIVO Vercel project for both Production and Preview.
+- Values are masked in the owner's screenshot; names and environment scopes are visible.
+- Vercel indicates a new deployment is required for the variables to take effect.
+- A new documentation commit on `app/nextjs-foundation` is being used to trigger Git-connected deployment; no dashboard Redeploy action is required.
+- After the deployment is Ready, test its own `/api/health` endpoint. Expected first check: `backendConfigured=true`, `environment=preview`. This confirms variable availability only; real Supabase Auth connectivity and email confirmation still require separate tests.
+- Keep staging signups disabled until the actual backend/auth checks and legal review are complete.
