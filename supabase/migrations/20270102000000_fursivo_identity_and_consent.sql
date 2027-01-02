@@ -8,7 +8,7 @@ create table if not exists public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
   username text not null,
   country_code text not null check (country_code ~ '^[A-Z]{2}$'),
-  phone_e164 text not null check (phone_e164 ~ '^\\+[1-9][0-9]{6,14}$'),
+  phone_e164 text not null check (left(phone_e164, 1) = '+' and substr(phone_e164, 2) ~ '^[1-9][0-9]{6,14}$'),
   phone_verified_at timestamptz,
   preferred_language text not null default 'en'
     check (preferred_language in ('en', 'sw', 'fr')),
@@ -98,7 +98,7 @@ begin
     raise exception 'FURSIVO country code is invalid';
   end if;
 
-  if v_phone !~ '^\\+[1-9][0-9]{6,14}$' then
+  if left(v_phone, 1) <> '+' or substr(v_phone, 2) !~ '^[1-9][0-9]{6,14}$' then
     raise exception 'FURSIVO phone number is invalid';
   end if;
 
