@@ -1,27 +1,22 @@
 "use client";
 
-import { useEffect, useMemo, useState, useTransition, type FormEvent } from "react";
+import { useMemo, useState, useTransition, type FormEvent } from "react";
 import { getCountries, getCountryCallingCode, parsePhoneNumberFromString, type CountryCode } from "libphonenumber-js";
 import { AuthLayout } from "./AuthLayout";
-import { getMessages, isLocale, type Locale } from "@/lib/i18n/messages";
+import { getMessages, type Locale } from "@/lib/i18n/messages";
 import { registerWithEmail } from "@/app/register/actions";
 
 type CountryOption = { code: CountryCode; name: string; dialCode: string };
 
-function suggestedCountry(): CountryCode {
-  try {
-    const region = new Intl.Locale(navigator.language).region;
-    if (region && getCountries().includes(region as CountryCode)) return region as CountryCode;
-  } catch {
-    // If region inference is unavailable, use the Kenya default.
-  }
-  return "KE";
-}
-
-export function RegisterForm() {
-  const [locale, setLocale] = useState<Locale>("en");
-  const [countryCode, setCountryCode] = useState<CountryCode>("KE");
-  const [consentAccepted, setConsentAccepted] = useState(false);
+export function RegisterForm({
+  initialLocale,
+  initialCountryCode,
+}: {
+  initialLocale: Locale;
+  initialCountryCode: CountryCode;
+}) {
+  const [locale] = useState<Locale>(initialLocale);
+  const [countryCode, setCountryCode] = useState<CountryCode>(initialCountryCode);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmation, setShowConfirmation] = useState(false);
   const [busy, startTransition] = useTransition();
@@ -40,16 +35,6 @@ export function RegisterForm() {
       .sort((a, b) => a.name.localeCompare(b.name, locale));
   }, [locale]);
 
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const queryLocale = params.get("lang");
-    const savedLocale = window.localStorage.getItem("fursivo.locale");
-    const initialLocale = isLocale(queryLocale) ? queryLocale : isLocale(savedLocale) ? savedLocale : "en";
-    setLocale(initialLocale);
-    setConsentAccepted(window.sessionStorage.getItem("fursivo.consent.accepted") === "true");
-    setCountryCode(suggestedCountry());
-  }, []);
-
   const selectedCountry = countries.find((country) => country.code === countryCode);
   const phoneCode = selectedCountry?.dialCode ?? "+254";
 
@@ -58,6 +43,7 @@ export function RegisterForm() {
     setStatus(null);
     setFieldError("");
 
+    const consentAccepted = window.sessionStorage.getItem("fursivo.consent.accepted") === "true";
     if (!consentAccepted) {
       setFieldError(t.consentRequired);
       return;
@@ -142,7 +128,7 @@ export function RegisterForm() {
 
         <input type="hidden" name="countryCode" value={countryCode} />
         <input type="hidden" name="locale" value={locale} />
-        <input type="hidden" name="consentAccepted" value={consentAccepted ? "true" : "false"} />
+        <input type="hidden" name="consentAccepted" value="true" />
 
         <div className="secure-note"><span aria-hidden="true">✓</span><span>{t.secureNote}</span></div>
         <button className="primary-button" type="submit" disabled={busy}>
