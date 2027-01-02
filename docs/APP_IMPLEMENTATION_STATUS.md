@@ -51,3 +51,13 @@ Updated: 2027-01-02
 - Legal document versions are explicitly draft-only and cannot be used for public launch.
 - Passwords are handled only by Supabase Auth; application profile rows do not contain passwords.
 - The consent table is read-only to authenticated clients; a database trigger records consent.
+
+## Vercel deployment observation — 2027-01-02
+- The owner reports that the project deployment-specific URL successfully serves the welcome UI and the health/config endpoints return JSON.
+- Working deployment-specific URL observed in the owner's browser: `https://fursivo-8y7fd7d0h-sirmburu05-boop.vercel.app`. This is a unique deployment URL and should be treated as temporary; use Vercel's branch URL after the branch is correctly assigned to Preview.
+- The project alias `https://fursivo.vercel.app/welcome` returned a Next.js 404 in the owner's browser. Investigate domain assignment/alias and production vs preview environment; do not promote or attach the unfinished app to a public production domain yet.
+- The direct deployment's `/api/health` response reported `status=ok`, `application=fursivo`, `backendConfigured=false`, and `environment=production`.
+- The `/api/public/config` endpoint returned English, Kiswahili and French; registrationEnabled=false.
+- The owner also tested `?lang=sw`, but the welcome UI still appeared in English. Compare the deployed source commit with current application branch HEAD `5c8a55aa3768c03bb3552a59c8a0da61e5c81128`; latest branch code has request-based locale detection and query-language support.
+- Next Vercel dashboard action: set Project Settings → Git → Production Branch to `main` so subsequent commits from `app/nextjs-foundation` become Preview deployments. Do not merge this draft PR or change EduMatix. After changing that setting, trigger a fresh deployment from `app/nextjs-foundation`, confirm Environment=Preview and use its branch-specific URL for QA.
+- Once the Preview deployment exists, add the dedicated FURSIVO Supabase URL and publishable key under Preview environment variables only. Keep `FURSIVO_STAGING_SIGNUPS_ENABLED=false` until legal review and a non-production backend test are complete.
