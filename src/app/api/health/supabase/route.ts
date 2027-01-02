@@ -12,69 +12,78 @@ export async function GET() {
         status: "not_configured",
         application: "fursivo",
         supabaseAuth: "not_checked",
+        database: "not_checked",
       },
       { status: 503, headers: { "Cache-Control": "no-store" } }
     );
   }
 
-  let authEndpoint: URL;
+  let baseUrl: URL;
   try {
-    authEndpoint = new URL("/auth/v1/settings", projectUrl);
-    if (authEndpoint.protocol !== "https:") {
-      throw new Error("Supabase endpoint must use HTTPS");
-    }
+    baseUrl = new URL(projectUrl);
+    if (baseUrl.protocol !== "https:") throw new Error("HTTPS required");
   } catch {
     return NextResponse.json(
       {
         status: "misconfigured",
         application: "fursivo",
         supabaseAuth: "not_checked",
+        database: "not_checked",
       },
       { status: 503, headers: { "Cache-Control": "no-store" } }
     );
   }
 
-  try {
-    const response = await fetch(authEndpoint, {
+  const headers = {
+    apikey: publishableKey,
+    Authorization: `Bearer ${publishableKey}`,
+    Accept: "application/json",
+  };
+
+  const [authResult, databaseResult] = await Promise.allSettled([
+    fetch(new URL("/auth/v1/settings", baseUrl), {
       method: "GET",
-      headers: {
-        apikey: publishableKey,
-        Accept: "application/json",
-      },
+      headers,
       cache: "no-store",
       signal: AbortSignal.timeout(8000),
-    });
+    }),
+    fetch(new URL("/rest/v1/rpc/fursivo_database_health", baseUrl), {
+      method: "POST",
+      headers: { ...headers, "Content-Type": "application/json" },
+      body: "{}",
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
+    }),
+  ]);
 
-    if (!response.ok) {
-      return NextResponse.json(
-        {
-          status: "degraded",
-          application: "fursivo",
-          supabaseAuth: "unavailable",
-          authHttpStatus: response.status,
-        },
-        { status: 502, headers: { "Cache-Control": "no-store" } }
-      );
+  const authResponse = authResult.status === "fulfilled" ? authResult.value : null;
+  const databaseResponse = databaseResult.status === "fulfilled" ? databaseResult.value : null;
+
+  const authOk = authResponse?.ok === true;
+  let databaseOk = false;
+  if (databaseResponse?.ok) {
+    try {
+      databaseOk = (await databaseResponse.json()) === true;
+    } catch {
+      databaseOk = false;
     }
-
-    return NextResponse.json(
-      {
-        status: "ok",
-        application: "fursivo",
-        supabaseAuth: "reachable",
-        authHttpStatus: response.status,
-        checkedAt: new Date().toISOString(),
-      },
-      { headers: { "Cache-Control": "no-store" } }
-    );
-  } catch {
-    return NextResponse.json(
-      {
-        status: "degraded",
-        application: "fursivo",
-        supabaseAuth: "unreachable",
-      },
-      { status: 503, headers: { "Cache-Control": "no-store" } }
-    );
   }
+
+  const healthy = authOk && databaseOk;
+
+  return NextResponse.json(
+    {
+      status: healthy ? "ok" : "degraded",
+      application: "fursivo",
+      supabaseAuth: authOk ? "reachable" : "unavailable",
+      authHttpStatus: authResponse?.status ?? null,
+      database: databaseOk ? "reachable" : "unavailable",
+      databaseHttpStatus: databaseResponse?.status ?? null,
+      checkedAt: new Date().toISOString(),
+    },
+    {
+      status: healthy ? 200 : 502,
+      headers: { "Cache-Control": "no-store" },
+    }
+  );
 }
