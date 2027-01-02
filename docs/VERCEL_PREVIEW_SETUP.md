@@ -31,15 +31,18 @@ If the repository is not shown, use Vercel's Git provider settings to grant repo
 Add these to the Vercel **Preview** environment only:
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
-- `NEXT_PUBLIC_SITE_URL` (the stable preview URL chosen for the branch)
+- `NEXT_PUBLIC_SITE_URL` is not required for Preview: the app uses Vercel's deployment-specific `VERCEL_URL` automatically for email-confirmation callbacks. Set `NEXT_PUBLIC_SITE_URL` later in Production to the final canonical FURSIVO domain.
 - `FURSIVO_STAGING_SIGNUPS_ENABLED` = `false` initially
 
 Do not add a Supabase secret/service-role key to a public environment variable. The first auth flow does not require it.
 
 ## Supabase Auth settings
-After the FURSIVO Supabase project exists:
-- Set the Supabase Auth Site URL to the chosen preview URL.
-- Add the preview callback URL to the allowed redirect URLs.
+FURSIVO Supabase project already exists: `cwgfozralxgzhsbfedrp`.
+- In Authentication → URL Configuration, set the Site URL to the intended canonical FURSIVO domain (for now `https://fursivo.vercel.app`; this is a fallback only).
+- Add `https://*-sirmburu05-boop.vercel.app/**` to the allowed redirect URLs for Vercel deployment previews.
+- Add `http://localhost:3000/**` for local development.
+- The registration server action uses Vercel's automatically injected `VERCEL_URL` on Preview deployments, so the confirmation email is returned to the exact Preview deployment being tested.
+- Add the exact final production callback path after the production domain is approved.
 - Configure the confirmation-email template to send the token hash to `/auth/confirm`, following the current Supabase Auth email-template guidance.
 - Confirm email verification is enabled.
 - Apply and test the FURSIVO profile/consent migration.
