@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function BrandMark({ size = 42 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 120 120" fill="none" aria-hidden="true">
@@ -8,9 +10,9 @@ export function BrandMark({ size = 42 }: { size?: number }) {
 }
 export function Brand({ inverse = false }: { inverse?: boolean }) {
   return (
-    <a href="/" className={inverse ? "brand brand-inverse" : "brand"} aria-label="FURSIVO home">
+    <Link href="/" className={inverse ? "brand brand-inverse" : "brand"} aria-label="FURSIVO home">
       <BrandMark />
       <span className={inverse ? "brand-aside-word" : "brand-word"}>FURSIVO<span>.</span></span>
-    </a>
+    </Link>
   );
 }
